@@ -1,0 +1,21 @@
+[Unit]
+Description=GDP Scrapper Service
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/app
+ExecStart=/home/ec2-user/app/gdp_scrapper
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=gdp_scrapper
+# Environment="SMTP_EMAIL=your_email@outlook.com"
+# Environment="SMTP_PASSWORD=your_password"
+# Environment="ALERT_TARGET=target_email@domain.com"
+
+
+[Install]
+WantedBy=multi-user.target
